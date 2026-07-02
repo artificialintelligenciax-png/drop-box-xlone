@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home — Dropbox Clone</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-body">
+
+<!-- icon sprite, reused via <use> -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9a1 1 0 0 0 1 1H9v-5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V20h2.5a1 1 0 0 0 1-1v-9" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5a1 1 0 0 1 1-1h5l2 2.5h9a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10Z" /><path d="M10 19a2 2 0 0 0 4 0" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></symbol>
+    <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-5" /><path d="M3 13a6 6 0 0 1 6 6" /><path d="M3 17a2 2 0 0 1 2 2" /><circle cx="4" cy="19.5" r=".6" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.2 1-1.2 1.9" /><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.5-4.5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 17.1 6.4 20.1l1.4-6.3-4.8-4.3 6.4-.6Z" /></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 6.5a1 1 0 0 1 1-1h5l2 2.5h9a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" /><path d="M12 11v5M9.5 13.5h5" /></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M8 20h8M12 16v4" /></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17.5" cy="9" r="2.4" /><path d="M21 20c0-2.6-1.7-4.8-4-5.6" /></symbol>
+    <symbol id="i-request" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><path d="M15 3v4h4" /><path d="M9 14l2 2 4-4" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7" /><path d="M10 11v6M14 11v6" /></symbol>
+    <symbol id="i-gdrive" viewBox="0 0 24 24"><path fill="#0F9D58" stroke="none" d="M8.5 3h7l6 10.5-3.5 6h-12l-3.5-6Z" opacity="0" /><path fill="#4285F4" stroke="none" d="m8.1 3.3 4.9 8.5H7.9L3 3.3Z" /><path fill="#FBBC05" stroke="none" d="m3 3.3 4.9 8.5-3.9 6.9L0 12.2Z" /><path fill="#0F9D58" stroke="none" d="m8.1 20.7 4-6.9h7.9l-4 6.9Z" /></symbol>
+    <symbol id="i-onedrive" viewBox="0 0 24 24"><path fill="#0078D4" stroke="none" d="M9 17a5 5 0 0 1-1-9.9A6 6 0 0 1 19 9.6 4.5 4.5 0 0 1 18 18H9Z" /></symbol>
+    <symbol id="i-cube" viewBox="0 0 96 96">
+      <polygon points="48,8 84,26 84,66 48,88 12,66 12,26" fill="#242424" stroke="#4d4d4d" stroke-width="1.5" />
+      <polygon points="48,8 84,26 48,44 12,26" fill="#3a3a3a" stroke="#4d4d4d" stroke-width="1.5" />
+      <polygon points="48,44 84,26 84,66 48,88" fill="#2c2c2c" stroke="#4d4d4d" stroke-width="1.5" />
+      <circle cx="48" cy="44" r="13" fill="#d3f26a" />
+      <path d="M43 44l3.5 3.5L54 40" stroke="#16210a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </defs>
+</svg>
+
+  <div class="app-shell">
+
+    <!-- ICON RAIL -->
+    <nav class="icon-rail">
+      <svg class="rail-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2 12 6 6 10 0 6 6 2Zm12 0 6 4-6 4-6-4 6-4ZM0 12l6-4 6 4-6 4-6-4Zm18 0 6-4-6-4-6 4 6 4ZM6 14l6 4 6-4-6 4v3l-6-4v-3Z"/></svg>
+
+      <button class="rail-item active" data-rail="all"><span class="icon-box"><svg class="icon"><use href="#i-home"/></svg></span>Home</button>
+      <button class="rail-item" data-rail="all"><span class="icon-box"><svg class="icon"><use href="#i-folder"/></svg></span>Folders</button>
+      <button class="rail-item" data-rail="activity"><span class="icon-box"><svg class="icon"><use href="#i-bell"/></svg></span>Activity</button>
+      <button class="rail-item" data-rail="more"><span class="icon-box"><svg class="icon"><use href="#i-grid"/></svg></span>More</button>
+
+      <div class="rail-spacer"></div>
+      <button class="rail-icon-btn" title="Cast" id="rail-cast"><svg class="icon"><use href="#i-cast"/></svg></button>
+      <button class="rail-icon-btn" title="Help" id="rail-help"><svg class="icon"><use href="#i-help"/></svg></button>
+      <button class="rail-icon-btn" title="Collapse sidebar" id="collapse-btn"><svg class="icon"><use href="#i-panel"/></svg></button>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h1 class="sidebar-title">Home</h1>
+
+      <nav class="side-nav">
+        <button class="side-item active" data-view="all"><svg class="icon icon-sm"><use href="#i-folder"/></svg> All files</button>
+        <button class="side-item" data-view="photos"><svg class="icon icon-sm"><use href="#i-grid"/></svg> Photos</button>
+        <button class="side-item" data-view="shared"><svg class="icon icon-sm"><use href="#i-users"/></svg> Shared</button>
+        <button class="side-item" data-view="requests"><svg class="icon icon-sm"><use href="#i-request"/></svg> File requests</button>
+        <button class="side-item" data-view="trash"><svg class="icon icon-sm"><use href="#i-trash"/></svg> Deleted files</button>
+      </nav>
+
+      <div class="quick-access">
+        <div class="quick-access-header">
+          <span>Quick access</span>
+          <button class="qa-add-btn" id="qa-add" title="Pin a folder"><svg class="icon icon-sm"><use href="#i-plus"/></svg></button>
+        </div>
+
+        <button class="collapsible" data-target="starred-body">
+          <svg class="icon icon-sm chev"><use href="#i-chevron"/></svg> Starred
+        </button>
+        <div class="collapsible-body" id="starred-body"></div>
+
+        <button class="collapsible" data-target="untitled-body">
+          <svg class="icon icon-sm chev"><use href="#i-chevron"/></svg> Untitled
+        </button>
+        <div class="collapsible-body" id="untitled-body">
+          <p class="hint-text">Drag important items here.</p>
+        </div>
+      </div>
+
+      <div class="get-started-card">
+        <div class="gs-row">
+          <span class="rocket">🚀</span>
+          <span>Get started</span>
+          <span class="gs-pct" id="gs-pct">0%</span>
+          <svg class="icon icon-sm gs-chev"><use href="#i-chevron"/></svg>
+        </div>
+        <p class="gs-sub">Add a file or folder</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <button class="btn-white" id="new-btn">
+          <svg class="icon icon-sm" style="stroke:#101010"><use href="#i-plus"/></svg> New
+        </button>
+
+        <div class="search-wrap">
+          <svg class="icon icon-sm"><use href="#i-search"/></svg>
+          <input type="text" id="search-input" placeholder="Search" />
+        </div>
+
+        <button class="btn-ghost" id="invite-btn">
+          <svg class="icon icon-sm"><use href="#i-users"/></svg> Invite members
+        </button>
+        <button class="btn-accent" id="upgrade-btn">Click to upgrade</button>
+        <div class="avatar" id="user-avatar">?</div>
+      </header>
+
+      <div class="content-header">
+        <h2>
+          <button class="back-btn" id="back-btn" hidden><svg class="icon icon-sm"><use href="#i-back"/></svg></button>
+          <span id="page-title">All files</span>
+          <svg class="icon" id="settings-icon"><use href="#i-gear"/></svg>
+        </h2>
+
+        <div class="content-actions">
+          <button class="btn-ghost" id="upload-btn"><svg class="icon icon-sm"><use href="#i-upload"/></svg> Upload <svg class="icon icon-sm"><use href="#i-chevron" style="transform:rotate(90deg)"/></svg></button>
+          <input type="file" id="file-input" multiple hidden />
+          <button class="btn-ghost" id="new-folder-btn"><svg class="icon icon-sm"><use href="#i-folder-plus"/></svg> New folder</button>
+          <button class="btn-ghost" id="install-btn"><svg class="icon icon-sm"><use href="#i-install"/></svg> Install app</button>
+          <div class="avatar small" id="user-avatar-2">?</div>
+        </div>
+      </div>
+
+      <div class="tabs-row">
+        <button class="tab active" id="tab-recents"><svg class="icon icon-sm"><use href="#i-clock"/></svg> Recents</button>
+        <button class="tab" id="tab-starred"><svg class="icon icon-sm"><use href="#i-star"/></svg> Starred</button>
+        <div class="view-toggle">
+          <button id="view-grid" class="toggle-btn active" title="Grid view"><svg class="icon icon-sm"><use href="#i-grid"/></svg></button>
+          <button id="view-list" class="toggle-btn" title="List view"><svg class="icon icon-sm"><use href="#i-panel"/></svg></button>
+        </div>
+      </div>
+
+      <div class="selection-bar" id="selection-bar">
+        <span class="count" id="selection-count"></span>
+        <button class="btn-text" id="action-star">Star</button>
+        <button class="btn-text" id="action-rename">Rename</button>
+        <button class="btn-text danger" id="action-delete">Delete</button>
+      </div>
+
+      <section id="workspace">
+        <div class="dropzone" id="dropzone">
+          <svg class="dz-illustration"><use href="#i-cube"/></svg>
+          <p class="dz-title">Drop anything here to <span class="dz-link" id="dz-upload-link">upload ⌄</span></p>
+          <p class="dz-sub">Other ways to get started</p>
+          <div class="dz-actions">
+            <button class="btn-ghost" id="dz-new-folder"><svg class="icon icon-sm"><use href="#i-folder-plus"/></svg> Create a folder</button>
+            <button class="btn-ghost" id="dz-gdrive"><svg class="icon"><use href="#i-gdrive"/></svg> Import from Google Drive</button>
+            <button class="btn-ghost" id="dz-onedrive"><svg class="icon"><use href="#i-onedrive"/></svg> Import from OneDrive</button>
+          </div>
+        </div>
+
+        <section id="file-grid" class="file-grid" hidden></section>
+        <p class="empty-generic" id="empty-generic" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- New button dropdown -->
+  <div class="dropdown-menu" id="new-dropdown" hidden>
+    <button id="dd-new-folder"><svg class="icon icon-sm"><use href="#i-folder-plus"/></svg> New folder</button>
+    <button id="dd-upload"><svg class="icon icon-sm"><use href="#i-upload"/></svg> Upload files</button>
+  </div>
+
+  <!-- Rename / New folder modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal">
+      <h2 id="modal-title">New folder</h2>
+      <input type="text" id="modal-input" placeholder="Untitled folder" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn-white" id="modal-confirm">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
