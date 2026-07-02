@@ -5,8 +5,8 @@
   picked or dropped. Everything lives in localStorage, scoped per user.
 */
 
-const currentUser = getCurrentUser();
-if (!currentUser) window.location.href = "index.html";
+// CLONE: auth guard removed — no real session needed
+const currentUser = getCurrentUser() || { email: "demo@dropbox.com", name: "Demo User" };
 
 const FILES_KEY = `dbclone_files_${currentUser?.email}`;
 const PROGRESS_KEY = `dbclone_progress_${currentUser?.email}`;
