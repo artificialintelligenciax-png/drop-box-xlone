@@ -40,7 +40,7 @@ const onAuthPage = document.getElementById("email-form") !== null;
 
 if (onAuthPage) {
   if (getCurrentUser()) {
-    window.location.href = "dashboard.html";
+    window.location.href = "home.html";
   }
 
   let mode = "signin";
@@ -74,16 +74,17 @@ if (onAuthPage) {
     if (!email) return;
     const name = mode === "signup" ? nameInput.value.trim() : null;
     loginOrCreate(email, name);
-    window.location.href = "dashboard.html";
+    window.location.href = "home.html";
   });
 
   document.getElementById("google-btn").addEventListener("click", () => {
     loginOrCreate("you@gmail.com", "Google User");
-    window.location.href = "dashboard.html";
+    window.location.href = "home.html";
   });
 
   document.getElementById("apple-btn").addEventListener("click", () => {
     loginOrCreate("you@icloud.com", "Apple User");
-    window.location.href = "dashboard.html";
+    window.location.href = "home.html";
   });
 }
+
